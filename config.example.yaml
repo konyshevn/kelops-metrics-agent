@@ -1,0 +1,50 @@
+# kelops-metrics-agent: example configuration. The installer creates the real config for you;
+# this file is only a reference and is refreshed on every update. The real config is never touched.
+#
+# Linux:   /etc/kelops/metrics-agent.yaml (mode 640, group kelops-metrics-agent)
+# Windows: metrics-agent.yaml next to kelops-metrics-agent.exe
+#
+# The file contains the API key, so other users must not be able to read it.
+# The agent does not use environment variables. Unknown keys make startup fail.
+# Durations are written with a unit: 30s, 5m, 1h.
+# Relative paths are relative to this file.
+
+# Project API key (klp_...). Required.
+api_key: "klp_..."
+
+# Ingest address. Optional: by default the Kelops ingest is used. An address without a path
+# (https://ingest.example.com) gets the standard /api/v1/telemetry path automatically.
+# endpoint: "https://ingest.example.com"
+
+# Project. Empty: the default project the key is bound to.
+project_id: ""
+
+# Host name used in metrics. Empty: the machine hostname. If two machines have the same name,
+# set different values, otherwise their metrics merge into one series.
+host: ""
+
+# How often to collect system metrics (CPU, memory, disks). From 10s to 5m.
+interval: 30s
+
+# Timeout of a single request to ingest. From 1s to 1m.
+timeout: 10s
+
+# How long to keep unsent points while ingest is unavailable. From 1m to 1h.
+buffer: 10m
+
+# Also write the log to this file (kept up to 10 MB, one backup in <file>.1). Empty: stderr only.
+# Linux logs go to journald (journalctl -u kelops-metrics-agent); on Windows the agent has no console,
+# so the installer sets this to agent.log.
+log_file: ""
+
+disk:
+  # Empty: all physical partitions (system ones, snap, docker and duplicate devices are skipped).
+  # If the list is set, only the listed mount points are collected.
+  include_mounts: []
+
+# Custom metrics: executable scripts in a directory, one file = one metric.
+# Empty: custom metrics are off.
+checks:
+  dir: ""                # for example, /etc/kelops/checks.d (Linux) or checks.d (Windows, next to the exe)
+  default_interval: 60s  # how often to run a script if the interval is not set in the file itself
+  timeout: 10s           # how long to wait for a script to finish, then the process is killed

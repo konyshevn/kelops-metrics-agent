@@ -1,0 +1,18 @@
+[Unit]
+Description=Kelops metrics agent (system and custom metrics)
+Documentation=https://kelops.dev
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=kelops-metrics-agent
+Group=kelops-metrics-agent
+ExecStart=/usr/local/bin/kelops-metrics-agent -config /etc/kelops/metrics-agent.yaml
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+ProtectHome=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
